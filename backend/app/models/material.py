@@ -12,6 +12,6 @@ class Material(Base):
     __tablename__ = "materials"
     id: Mapped[int] = mapped_column(primary_key=True, autoincrement=True)
     description: Mapped[str] = mapped_column(Text)
-    unit: Mapped[UnitType] = mapped_column(default=UnitType.UN)
+    unit: Mapped[UnitType] = mapped_column(default=UnitType.UN, server_default=UnitType.UN)
 
     items: Mapped[list["RemovalItem"]] = relationship(back_populates="material")

@@ -1,8 +1,8 @@
 from fastapi import APIRouter, HTTPException
 
-from schemas.user import UserResponse, UserCreate
-from dependencies import DBSession
-from services import create_user, NameAlreadyExists
+from app.schemas.user import UserResponse, UserCreate
+from app.dependencies import DBSession
+from app.services import create_user, NameAlreadyExists
 
 auth_router = APIRouter(prefix="/auth", tags=["AUTH"])
 

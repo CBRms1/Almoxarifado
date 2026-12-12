@@ -1,7 +1,7 @@
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 
-from routes.auth import auth_router
+from app.routes.auth import auth_router
 
 app = FastAPI()
 

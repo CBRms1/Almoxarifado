@@ -21,11 +21,11 @@ class Removal(Base):
     sector_id: Mapped[int] = mapped_column(ForeignKey("sectors.id", ondelete="RESTRICT"), index=True)
     responsible_id: Mapped[int] = mapped_column(ForeignKey("users.id", ondelete="RESTRICT"), index=True)
     note: Mapped[str | None] = mapped_column(Text)
-    status: Mapped[RemovalStatus] = mapped_column(default=RemovalStatus.EMITIDA)
+    status: Mapped[RemovalStatus] = mapped_column(default=RemovalStatus.EMITIDA, server_default=RemovalStatus.EMITIDA)
 
     holder: Mapped["Holder"] = relationship(back_populates="removals")
     sector: Mapped["Sector"] = relationship(back_populates="removals")
     responsible: Mapped["User"] = relationship(back_populates="removals")
     items: Mapped[list["RemovalItem"]] = relationship(
-        back_populates="removals", cascade="all, delete-orphan"
+        back_populates="removal", cascade="all, delete-orphan"
     )

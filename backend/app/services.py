@@ -1,8 +1,8 @@
 from sqlalchemy.orm import Session
 
-from schemas.user import UserCreate
-from backend.app.models.user import User
-from security import hash_password
+from app.schemas.user import UserCreate
+from app.models.user import User
+from app.security import hash_password
 
 class NameAlreadyExists(Exception):
     pass

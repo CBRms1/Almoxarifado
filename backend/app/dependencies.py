@@ -2,7 +2,7 @@ from typing import Annotated
 from sqlalchemy.orm import Session
 from fastapi import Depends
 
-from database import SessionLocal
+from app.database import SessionLocal
 
 def get_session() -> object:
     with SessionLocal() as session:
