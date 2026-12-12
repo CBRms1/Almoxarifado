@@ -1,10 +1,14 @@
 from sqlalchemy.orm import Session
 
 from app.schemas.user import UserCreate
+from app.schemas.login import Login
 from app.models.user import User
-from app.security import hash_password
+from app.security import hash_password, verify_password
 
 class NameAlreadyExists(Exception):
+    pass
+
+class UserNotFound(Exception):
     pass
 
 def create_user(db: Session, data: UserCreate) -> User:
@@ -22,5 +26,15 @@ def create_user(db: Session, data: UserCreate) -> User:
     db.add(user)
     db.commit()
     db.refresh(user)
+    
+    return user
+
+def authenticate(db: Session, data: Login) -> User:
+    user = db.query(User).filter(User.name==data.name).first()
+    
+    if not user:
+        raise UserNotFound
+    elif not verify_password(data.password, user.password):
+        raise UserNotFound
     
     return user

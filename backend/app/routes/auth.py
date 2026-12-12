@@ -1,8 +1,9 @@
 from fastapi import APIRouter, HTTPException
 
 from app.schemas.user import UserResponse, UserCreate
+from app.schemas.login import LoginResponse, Login
 from app.dependencies import DBSession
-from app.services import create_user, NameAlreadyExists
+from app.services import create_user, NameAlreadyExists, authenticate, UserNotFound
 
 auth_router = APIRouter(prefix="/auth", tags=["AUTH"])
 
@@ -14,4 +15,14 @@ async def create(db: DBSession, data: UserCreate):
         raise HTTPException(
             status_code=409,
             detail="username already exists"
+        )
+        
+@auth_router.post("/login", response_model=LoginResponse)
+async def Login(db: DBSession, data: Login):
+    try:
+        return authenticate(db, data)
+    except UserNotFound:
+        raise HTTPException(
+            status_code=401,
+            detail="Invalid credentials"
         )
