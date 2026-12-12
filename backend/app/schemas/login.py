@@ -1,8 +1,8 @@
 from pydantic import BaseModel
 
 class LoginResponse(BaseModel):
-    id: int
-    name: str
+    access_token: str
+    token_type: str = "Bearer"
     
     model_config = {'from_attributes': True}
     

@@ -4,6 +4,7 @@ from app.schemas.user import UserResponse, UserCreate
 from app.schemas.login import LoginResponse, Login
 from app.dependencies import DBSession
 from app.services import create_user, NameAlreadyExists, authenticate, UserNotFound
+from app.security import create_access_token
 
 auth_router = APIRouter(prefix="/auth", tags=["AUTH"])
 
@@ -20,9 +21,14 @@ async def create(db: DBSession, data: UserCreate):
 @auth_router.post("/login", response_model=LoginResponse)
 async def Login(db: DBSession, data: Login):
     try:
-        return authenticate(db, data)
+        user = authenticate(db, data)
     except UserNotFound:
         raise HTTPException(
             status_code=401,
             detail="Invalid credentials"
         )
+        
+    return {
+        "access_token": create_access_token(user.id),
+        "token_type": "Bearer"
+    }
