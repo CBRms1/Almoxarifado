@@ -1,6 +1,6 @@
 from enum import Enum
 
-class UnidadeType(str, Enum):
+class UnitType(str, Enum):
     UN = "UN"
     CX = "CX"
     PCT = "PCT"
@@ -16,7 +16,7 @@ class UnidadeType(str, Enum):
     M = "M"
     DZ = "DZ"
     
-class RetiradaStatus(str, Enum):
+class RemovalStatus(str, Enum):
     EMITIDA = "EMITIDA"
     ASSINADA = "ASSINADA"
     BAIXADA = "BAIXADA"
