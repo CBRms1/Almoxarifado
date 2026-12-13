@@ -4,6 +4,8 @@ from app.schemas.user import UserCreate
 from app.schemas.login import Login
 from app.models.user import User
 from app.security import hash_password, verify_password
+from app.schemas.material import MaterialCreate
+from app.models.material import Material
 
 class NameAlreadyExists(Exception):
     pass
@@ -38,3 +40,4 @@ def authenticate(db: Session, data: Login) -> User:
         raise UserNotFound
     
     return user
+

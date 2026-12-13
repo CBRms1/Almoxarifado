@@ -3,7 +3,7 @@ from fastapi import APIRouter, HTTPException
 from app.schemas.user import UserResponse, UserCreate
 from app.schemas.login import LoginResponse, Login
 from app.dependencies import DBSession
-from app.services import create_user, NameAlreadyExists, authenticate, UserNotFound
+from app.services.auth import create_user, NameAlreadyExists, authenticate, UserNotFound
 from app.security import create_access_token
 
 auth_router = APIRouter(prefix="/auth", tags=["AUTH"])
