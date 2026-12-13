@@ -10,9 +10,6 @@ export const createUser = async data => {
 
         const res = await api.post("/auth/create", payload)
 
-        console.log("status: ", res.status)
-        console.log("data: ", res.data)
-
         return res.data
     } catch (error) {
         console.error("Error: ", error.response ? error.response.data : error.message)
