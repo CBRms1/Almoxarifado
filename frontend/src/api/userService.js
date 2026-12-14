@@ -14,3 +14,12 @@ export const createUser = async data => {
         console.error("Error: ", error.response ? error.response.data : error.message)
     }
 }
+
+export const getCurrentUser = async () => {
+    try {
+        const res = await api.get("/users/me")
+        return res.data.name
+    } catch (error) {
+        console.error("Error: ", error.response ? error.response.data : error.message)
+    }
+}
