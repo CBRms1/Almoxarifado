@@ -1,6 +1,6 @@
 import { useState } from "react"
 
-import { createUser } from "../../api/authService"
+import { createUser } from "../../api/userService"
 
 const RegisterForm = () => {
     const [username, setUsername] = useState('')

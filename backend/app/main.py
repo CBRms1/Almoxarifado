@@ -3,11 +3,13 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.routes.auth import auth_router
 from app.routes.material import material_router
+from app.routes.user import user_router
 
 app = FastAPI()
 
 app.include_router(auth_router)
 app.include_router(material_router)
+app.include_router(user_router)
 
 origins = [
     "http://localhost:5173",
