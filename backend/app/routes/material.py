@@ -4,9 +4,9 @@ from app.dependencies import get_current_user, DBSession
 from app.schemas.material import MaterialResponse, MaterialCreate
 from app.services.material import MaterialAlreadyExists, create_material
 
-material_router = APIRouter(prefix="/material", tags=["MATERIAL"], dependencies=[Depends(get_current_user)])
+material_router = APIRouter(prefix="/materials", tags=["MATERIAL"], dependencies=[Depends(get_current_user)])
 
-@material_router.post("/create", status_code=201, response_model=MaterialResponse)
+@material_router.post("/", status_code=201, response_model=MaterialResponse)
 async def create(db: DBSession, data: MaterialCreate):
     try:
         return create_material(db, data)
