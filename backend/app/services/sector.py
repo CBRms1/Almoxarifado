@@ -21,3 +21,12 @@ def create_sector(db: Session, data: SectorCreate) -> Sector:
     db.refresh(sector)
     
     return sector
+
+def list_sector(
+    db: Session,
+    name: str | None = None,
+    skip: int = 0,
+    limit: int = 50
+) -> list[Sector]:
+    stmt = db.query(Sector).filter(Sector.name.ilike(f"%{name}%"))
+    return stmt.order_by(Sector.name).offset(skip).limit(limit).all()
