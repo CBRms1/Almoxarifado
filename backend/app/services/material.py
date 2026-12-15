@@ -22,3 +22,12 @@ def create_material(db: Session, data: MaterialCreate) -> Material:
     db.refresh(material)
     
     return material
+
+def list_material(
+    db: Session,
+    description: str | None = None,
+    skip: int = 0,
+    limit: int = 50
+) -> list[Material]:
+    stmt = db.query(Material).filter(Material.description.ilike(f"%{description}%"))
+    return stmt.order_by(Material.description).offset(skip).limit(limit).all()
