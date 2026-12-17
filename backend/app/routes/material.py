@@ -15,7 +15,7 @@ async def create(db: DBSession, data: MaterialCreate):
         raise HTTPException(status_code=409, detail="Material already exists")
     
 @material_router.get("/", status_code=200, response_model=list[MaterialResponse])
-async def create(
+async def list(
     db: DBSession,
     description: Annotated[str | None, Query(min_length=1, max_length=255)] = None,
     skip: Annotated[int, Query(ge=0)] = 0,
