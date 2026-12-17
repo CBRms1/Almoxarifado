@@ -27,4 +27,4 @@ class HolderCreate(BaseModel):
 class HolderResponse(BaseModel):
     name: str
     rank: str
-    
+    sector_id: int

@@ -32,3 +32,12 @@ def create_holder(db: Session, data: HolderCreate) -> Holder:
     db.refresh(holder)
     
     return holder
+
+def list_holder(
+    db: Session,
+    name: str | None = None,
+    skip: int = 0,
+    limit: int = 50
+) -> list[Holder]:
+    stmt = db.query(Holder).filter(Holder.name.ilike(f"%{name}%"))
+    return stmt.order_by(Holder.name).offset(skip).limit(limit).all()
