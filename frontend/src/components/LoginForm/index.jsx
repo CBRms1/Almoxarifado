@@ -1,7 +1,9 @@
 import { useState } from "react"
-import { login } from "../../api/authService"
+
+import { UseAuth } from "../../auth/AuthContext"
 
 const LoginForm = () => {
+    const { login } = UseAuth()
     const [username, setUsername] = useState('')
     const [password, setPassword] = useState('')
 

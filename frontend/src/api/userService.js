@@ -18,8 +18,9 @@ export const createUser = async data => {
 export const getCurrentUser = async () => {
     try {
         const res = await api.get("/users/me")
-        return res.data.name
+        return res.data
     } catch (error) {
-        console.error("Error: ", error.response ? error.response.data : error.message)
+        if (error.response?.status === 401) return null
+        throw error
     }
 }

@@ -1,27 +1,30 @@
-import { useState, useEffect } from "react"
-import { getCurrentUser } from "./api/userService"
+import { UseAuth } from "./auth/AuthContext"
 
-import RegisterForm from "./components/RegisterForm"
 import LoginForm from "./components/LoginForm"
 import MaterialForm from "./components/MaterialForm"
+import RegisterForm from "./components/RegisterForm"
 
 const App = () => {
-  const [currentUser, setCurrentUser] = useState()
+  const { user, isLoggedIn, loading } = UseAuth()
 
-  useEffect(() => {
-    getCurrentUser().then(setCurrentUser)
-  }, []);
+  if (loading) return <p>Loading...</p>
 
   return (
-    <>
-      <RegisterForm />
+    <div>
+      {isLoggedIn ? (
+        <>
+          <h2>Hello, {user.name}</h2>
 
-      <LoginForm />
+          <MaterialForm />
+        </>
+      ) : (
+        <>
+          <RegisterForm />
 
-      <MaterialForm/>
-
-      <h2>{currentUser}</h2>
-    </>
+          <LoginForm />
+        </>
+      )}
+    </div>
   )
 }
 
